@@ -1,0 +1,18 @@
+FROM ubuntu:22.04
+
+# Install dependencies
+RUN apt update && \
+    apt install -y software-properties-common && \
+    apt clean
+
+# Create a dummy index page to keep the app running
+RUN mkdir -p /app && echo "Tmate Session" > /app/index.html
+WORKDIR /app
+
+# Expose a fake web port to trick Railway/Render
+EXPOSE 8080
+
+# Start a dummy Python web server to
+# and start tmate session
+CMD python3 -m http.server 8080 & \
+    tmate -F
